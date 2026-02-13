@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matcha Dedel</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: #ffffff;
+      max-width: 900px;
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    /* Header */
+    header {
+      background: #2e7d32;
+      color: white;
+      padding: 30px 20px;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    /* Navigation */
+    nav {
+      background: #1b5e20;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 12px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #c8e6c9;
+    }
+
+    /* Section */
+    section {
+      padding: 40px 20px;
+    }
+
+    section h2 {
+      color: #2e7d32;
+      margin-bottom: 15px;
+    }
+
+    section p {
+      color: #444;
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.6;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Popup Image */
+    .popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .popup img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 15px;
+      box-shadow: 0 0 20px white;
+    }
+
+    /* Button */
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #1b5e20;
+    }
+
+    /* Footer */
+    footer {
+      background: #2e7d32;
+      color: white;
+      padding: 15px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header>
+      <h1>Matcha Dedel</h1>
+      <p>Minuman Matcha Premium • Segar • Sehat • Kekinian</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">Tentang</a>
+      <a href="#gallery">Galeri</a>
+      <a href="#order">Pesan</a>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home">
+      <h2>Selamat Datang</h2>
+      <p>
+        Selamat datang di website resmi <b>Matcha Dedel</b>. Kami menghadirkan minuman matcha berkualitas tinggi dengan rasa lembut, aroma khas, dan tampilan modern.
+      </p>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <h2>Tentang Kami</h2>
+      <p>
+        Matcha Dedel berdiri sejak 2026 dengan misi menghadirkan minuman sehat dan lezat untuk semua kalangan. Kami menggunakan bubuk matcha asli pilihan.
+      </p>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+      <h2>Galeri Produk</h2>
+
+      <div class="gallery">
+        <!-- Ganti src dengan foto milikmu -->
+        <img src="https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed" onclick="showImage(this.src)">
+        <img src="https://images.unsplash.com/photo-1615486364464-65a53d38a34f" onclick="showImage(this.src)">
+        <img src="https://images.unsplash.com/photo-1604908812284-7c1b72a6c5b7" onclick="showImage(this.src)">
+        <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87" onclick="showImage(this.src)">
+      </div>
+    </section>
+
+    <!-- Order Section -->
+    <section id="order">
+      <h2>Pesan Sekarang</h2>
+      <p>
+        Ingin menikmati Matcha Dedel? Klik tombol di bawah untuk memesan via WhatsApp.
+      </p>
+
+      <button class="btn" onclick="orderNow()">Pesan Sekarang</button>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      © 2026 Matcha Dedel | Dibuat dengan ❤
+    </footer>
+
+  </div>
+
+  <!-- Popup Image -->
+  <div class="popup" id="popup" onclick="hideImage()">
+    <img id="popupImg">
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    function showImage(src) {
+      document.getElementById("popup").style.display = "flex";
+      document.getElementById("popupImg").src = src;
+    }
+
+    function hideImage() {
+      document.getElementById("popup").style.display = "none";
+    }
+
+    function orderNow() {
+      let phone = "6281234567890"; // Ganti dengan nomor WA kamu
+      let message = "Halo, saya ingin pesan Matcha Dedel";
+      let url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+      window.open(url, "_blank");
+    }
+  </script>
+
+</body>
+</html>
